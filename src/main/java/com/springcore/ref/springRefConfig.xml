@@ -10,10 +10,16 @@
 
 	<bean class="com.springcore.ref.A" name="a">
 		<property name="id" value="2222"/>
-		<property name="ob">
+		<!-- adding reference using ref externally -->
+<!-- 		<property name="ob">
 			<ref bean="b"/>
-		</property>
+		</property> -->
+		
+		<!-- adding reference using ref externally -->
+		<property name="ob" ref="b"/>
 	</bean>
+	
+	<bean class="com.springcore.ref.A" name="a2" p:id="3333" p:ob-ref="b"/>
 	
 
  </beans>

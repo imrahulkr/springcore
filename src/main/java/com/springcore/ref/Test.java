@@ -10,6 +10,9 @@ public class Test {
 		ApplicationContext context = new ClassPathXmlApplicationContext("com/springcore/ref/springRefConfig.xml");
 		A a =(A)context.getBean("a");
 		System.out.println(a);
+		
+		A a2 =(A)context.getBean("a2");
+		System.out.println(a2);
 	}
 
 }
