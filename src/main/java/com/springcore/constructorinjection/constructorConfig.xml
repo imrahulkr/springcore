@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+        https://www.springframework.org/schema/beans/spring-beans.xsd"
+    xmlns:p="http://www.springframework.org/schema/p"
+    xmlns:c="http://www.springframework.org/schema/c">
+     
+    <!-- Setting Bean Using Constructor Injection -->   
+       <bean class="com.springcore.constructorinjection.Certificate" name="certi">
+       	<constructor-arg value="CSE B.Tech" />
+       </bean>
+    
+    <bean class="com.springcore.constructorinjection.Person" name="person1">
+	    <constructor-arg>
+	    	<value>Rahul Kumar</value>
+	    </constructor-arg>
+	    <constructor-arg>
+	    	<value>101</value>
+	    </constructor-arg>
+	    <constructor-arg>
+	    	<ref bean="certi" />
+	    </constructor-arg>
+    </bean>
+    
+	<bean class="com.springcore.constructorinjection.Person" name="person2">
+	    <constructor-arg value="Mahendra Bahubali" />
+	    <constructor-arg value="100" type="int"/> <!-- We can explicitly mention type -->
+	    <constructor-arg ref="certi" />
+    </bean>
+	
+<!-- 	<bean class="com.springcore.constructorinjection.Person" name="person3" c:name="Amrendra Bahubali" c:id="102" c:cert-ref="certi" />
+
+			This does not work (c:cert-ref)
+ -->	
+ 
+ 	<!-- Below add1 bean will call double constructor by default it will check value type as string if not found it will go by order -->
+ 	<bean class="com.springcore.constructorinjection.Addition" name="add1">
+ 		<constructor-arg value="12"/> 
+ 		<constructor-arg value="34"/>
+ 	</bean>
+ 	
+ 	<!-- so above behavior was unexpected, to resolve this we can provide value type -->
+ 	<bean class="com.springcore.constructorinjection.Addition" name="add2">
+ 		<constructor-arg value="39" type="int"/> 
+ 		<constructor-arg value="98" type="int"/>
+ 	</bean>
+ 	
+ 	<!-- we can also change the order of parameter passed to constructor with the help of index [0, 1, 2....]-->
+ 	<bean class="com.springcore.constructorinjection.Addition" name="add3">
+ 		<constructor-arg value="98" type="int" index="1"/> <!-- it will be passed as 2nd parameter as index = 1 -->
+ 		<constructor-arg value="956" type="int" index="0"/> <!-- it will be passed as 1st parameter as index =0 -->
+ 	</bean>
+ </beans>
